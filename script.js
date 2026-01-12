@@ -31,42 +31,31 @@ window.addEventListener('load', ()=>{
 });
 
 // Contact form
-document.addEventListener("DOMContentLoaded", () => {
+emailjs.init("6ZfQv2nq7s0rU6t6r");
 
-  const form = document.getElementById("contact-form");
-  const status = document.getElementById("formStatus");
+const form = document.getElementById("contact-form");
 
-  // ✅ SAFETY CHECK (PREVENTS CRASH)
-  if (!form || !status) {
-    console.warn("Contact form not found on this page");
-    return;
-  }
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const data = new FormData(form);
-    const name = data.get("user_name")?.trim();
-    const email = data.get("user_email")?.trim();
-    const message = data.get("message")?.trim();
-
-    if (!name || !email || !message) {
-      status.textContent = "Please fill all required fields.";
-      return;
-    }
-
-    status.textContent = "Opening mail client...";
-
-    const subject = encodeURIComponent("Portfolio Contact from " + name);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`
+  emailjs
+    .sendForm(
+      "service_33foxow",
+      "template_kyswwmt",
+      this
+    )
+    .then(
+      () => {
+        alert("Message sent successfully ✅");
+        form.reset();
+      },
+      (error) => {
+        alert("Failed to send ❌");
+        console.log(error);
+      }
     );
-
-    window.location.href =
-      `mailto:youremail@example.com?subject=${subject}&body=${body}`;
-  });
-
 });
+
 
 
 
