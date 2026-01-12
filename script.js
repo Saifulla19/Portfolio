@@ -31,7 +31,11 @@ window.addEventListener('load', ()=>{
 });
 
 // Contact form
-emailjs.init("6ZfQv2nq7s0rU6t6r");
+(function () {
+  emailjs.init({
+    publicKey: "6ZfQv2nq7s0rU6t6r",
+  });
+})();
 
 const form = document.getElementById("contact-form");
 
@@ -42,7 +46,8 @@ form.addEventListener("submit", function (e) {
     .sendForm(
       "service_33foxow",
       "template_kyswwmt",
-      this
+      this,
+      "6ZfQv2nq7s0rU6t6r" // ✅ ADD PUBLIC KEY HERE
     )
     .then(
       () => {
@@ -51,10 +56,12 @@ form.addEventListener("submit", function (e) {
       },
       (error) => {
         alert("Failed to send ❌");
-        console.log(error);
+        console.error("EmailJS Error:", error);
       }
     );
 });
+
+
 
 
 
